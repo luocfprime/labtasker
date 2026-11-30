@@ -12,6 +12,10 @@ uv run pytest
 uv build --all-packages
 ```
 
+Use `uv run --python 3.11 pre-commit install` to install the Git hooks.
+The hooks need Python 3.11 or newer to resolve a patched `filelock` through
+`virtualenv`. The packages and tests still support Python 3.10.
+
 Build and preview the documentation with the pinned Zensical development
 dependency:
 

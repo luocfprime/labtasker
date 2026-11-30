@@ -557,7 +557,7 @@ def _validation_error(
 ) -> tuple[str, dict[str, object] | None]:
     for error in exc.errors():
         error_type = str(error.get("type", ""))
-        if error_type == "recursion_loop":
+        if error_type in {"recursion_loop", "recursion_depth_exceeded"}:
             # A JSON body cannot contain reference cycles. This is Pydantic's
             # own nesting limit, reached before the domain depth validator.
             return "json_too_deep", {"max_depth": MAX_JSON_DEPTH}
