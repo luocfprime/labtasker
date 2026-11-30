@@ -1257,6 +1257,9 @@ uv<span class="w"> </span>run<span class="w"> </span>mypy<span class="w"> </span
 uv<span class="w"> </span>run<span class="w"> </span>pytest
 uv<span class="w"> </span>build<span class="w"> </span>--all-packages
 </code></pre></div>
+<p>Use <code>uv run --python 3.11 pre-commit install</code> to install the Git hooks.
+The hooks need Python 3.11 or newer to resolve a patched <code>filelock</code> through
+<code>virtualenv</code>. The packages and tests still support Python 3.10.</p>
 <p>Build and preview the documentation with the pinned Zensical development
 dependency:</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>zensical<span class="w"> </span>serve
